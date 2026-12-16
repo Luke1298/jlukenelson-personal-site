@@ -17,6 +17,7 @@ artifacts:
     BuildArtifact:
       files:
         - '**/*'
+        - '.well-known/**/*'
       exclude-paths:
         - 'static/**/*'
       base-directory: frontend/build
