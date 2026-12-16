@@ -127,7 +127,7 @@ resource "aws_codepipeline" "jln_web_codepipeline" {
       version  = "1"
 
       input_artifacts  = ["SourceArtifact"]
-      output_artifacts = ["BuildArtifact"]
+      output_artifacts = ["BuildArtifact", "StaticArtifact"]
 
       configuration = {
         ProjectName = aws_codebuild_project.jln_web_codebuild.name
@@ -138,6 +138,8 @@ resource "aws_codepipeline" "jln_web_codepipeline" {
   stage {
     name = "Deploy"
 
+    # Everything that is not content-hashed (index.html, llms.txt, notebooks, ...)
+    # must be revalidated so a deploy is picked up immediately.
     action {
       name            = "Deploy"
       category        = "Deploy"
@@ -145,11 +147,31 @@ resource "aws_codepipeline" "jln_web_codepipeline" {
       provider        = "S3"
       input_artifacts = ["BuildArtifact"]
       version         = "1"
+      run_order       = 1
 
       configuration = {
-                        BucketName = aws_s3_bucket.j_luke_nelson_site.id
-                        Extract = true
-                      }
+        BucketName   = aws_s3_bucket.j_luke_nelson_site.id
+        Extract      = true
+        CacheControl = "no-cache"
+      }
+    }
+
+    # Files under static/ have a content hash in their name, so they can be
+    # cached forever. Runs second so these headers win for static/.
+    action {
+      name            = "DeployStatic"
+      category        = "Deploy"
+      owner           = "AWS"
+      provider        = "S3"
+      input_artifacts = ["StaticArtifact"]
+      version         = "1"
+      run_order       = 2
+
+      configuration = {
+        BucketName   = aws_s3_bucket.j_luke_nelson_site.id
+        Extract      = true
+        CacheControl = "public, max-age=31536000, immutable"
+      }
     }
   }
 }

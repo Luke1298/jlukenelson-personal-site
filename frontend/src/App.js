@@ -1,17 +1,6 @@
-import logo from './logo.svg';
 import './App.css';
 
-import React from "react";
-import About from "./About/About";
-import MathHome from "./Math/Math";
-import ComputerScienceHome from "./ComputerScience/ComputerScience";
-import ProjectEuler from "./ComputerScience/ProjectEuler";
-import ProjectEulerSolutionView from "./ComputerScience/ProjectEulerSolutionView";
-import KevinBacon from "./ComputerScience/KevinBacon";
-import YelpHelp from "./ComputerScience/YelpHelp";
-import MathProject from "./Math/MathProject";
-import BackWrapper from "./BackWrapper";
-import BirthdayMessage from "./BirthdayMessage";
+import React, { Suspense, lazy } from "react";
 import {
   BrowserRouter as Router,
   Switch,
@@ -19,10 +8,23 @@ import {
   Link,
 } from "react-router-dom";
 
+// Only the home page ships in the main bundle; every other route (and the
+// heavy libraries it pulls in) is fetched when it is first visited.
+const About = lazy(() => import("./About/About"));
+const MathHome = lazy(() => import("./Math/Math"));
+const ComputerScienceHome = lazy(() => import("./ComputerScience/ComputerScience"));
+const ProjectEuler = lazy(() => import("./ComputerScience/ProjectEuler"));
+const ProjectEulerSolutionView = lazy(() => import("./ComputerScience/ProjectEulerSolutionView"));
+const KevinBacon = lazy(() => import("./ComputerScience/KevinBacon"));
+const YelpHelp = lazy(() => import("./ComputerScience/YelpHelp"));
+const MathProject = lazy(() => import("./Math/MathProject"));
+const BackWrapper = lazy(() => import("./BackWrapper"));
+const BirthdayMessage = lazy(() => import("./BirthdayMessage"));
+
 function App() {
   return (
     <Router>
-      <div>
+      <main>
         {/*<nav className="header">
           <ul>
             <div className="header">
@@ -39,6 +41,7 @@ function App() {
 
         {/* A <Switch> looks through its children <Route>s and
             renders the first one that matches the current URL. */}
+        <Suspense fallback={null}>
         <Switch>
           <Route path="/project-euler/:problemId">
             <BackWrapper backPath="/project-euler" iconColor="#E8E8EC">
@@ -87,7 +90,8 @@ function App() {
             <Home />
           </Route>
         </Switch>
-      </div>
+        </Suspense>
+      </main>
     </Router>
   );
 }

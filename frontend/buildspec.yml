@@ -9,7 +9,18 @@ phases:
       - cd "$CODEBUILD_SRC_DIR/frontend"
       - npm install --legacy-peer-deps
       - npm run build
+# Two artifacts so the pipeline can deploy them with different Cache-Control
+# headers: content-hashed files under static/ are cached forever, everything
+# else (index.html, llms.txt, notebooks, ...) is revalidated on each request.
 artifacts:
-  files:
-    - '**/*'
-  base-directory: frontend/build
+  secondary-artifacts:
+    BuildArtifact:
+      files:
+        - '**/*'
+      exclude-paths:
+        - 'static/**/*'
+      base-directory: frontend/build
+    StaticArtifact:
+      files:
+        - 'static/**/*'
+      base-directory: frontend/build

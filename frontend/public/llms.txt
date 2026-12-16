@@ -1,0 +1,26 @@
+# J. Luke Nelson
+
+> Personal site of J. Luke Nelson, a data engineer and software developer (AWS Certified Solutions Architect) with a background in applied and computational mathematics. The site showcases math and computer science projects.
+
+The site is a single-page React app; the pages below are rendered client-side. The notebooks and solution files are plain static files and can be fetched directly.
+
+## Pages
+
+- [Home](https://jlukenelson.com/): Entry point linking to the math and computer science showcases
+- [About](https://jlukenelson.com/about-j-luke-nelson): Bio, contact email, and links to LinkedIn and GitHub
+- [Math showcase](https://jlukenelson.com/j-luke-nelson-math-showcase): Jupyter notebook projects in applied mathematics
+- [Computer science showcase](https://jlukenelson.com/j-luke-nelson-computer-science-showcase): Kevin Bacon number explorer, Project Euler solutions, and Yelp Help
+
+## Math notebooks
+
+- [Naive Bayes](https://jlukenelson.com/ipynotebooks/naive_bayes.ipynb)
+- [Conservation laws and heat flow](https://jlukenelson.com/ipynotebooks/conservation-laws-and-heat-flow.ipynb)
+- [Wave phenomena](https://jlukenelson.com/ipynotebooks/wave-phenomena.ipynb)
+- [Finite volume methods](https://jlukenelson.com/ipynotebooks/finite-volume-methods.ipynb)
+- [HIV treatment](https://jlukenelson.com/ipynotebooks/hiv-treatment.ipynb)
+- [Transit time crossing a river](https://jlukenelson.com/ipynotebooks/transit-time-crossing-a-river.ipynb)
+
+## Optional
+
+- [Project Euler solutions](https://jlukenelson.com/project-euler): Python solutions, served as files at /computer-science/project-euler-solutions/problem-N.py
+- [Sitemap](https://jlukenelson.com/sitemap.xml)
